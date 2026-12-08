@@ -173,64 +173,102 @@ function App() {
   }
 
   return (
-    <div className="flex w-[380px] flex-col bg-slate-50 text-slate-900">
-      {/* Header */}
-      <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
-        <div>
-          <h1 className="text-sm font-bold tracking-tight text-slate-900">
+    <div className="flex w-[384px] flex-col bg-[#13121B] text-[#E4E1EE] antialiased">
+      {/* 1. Compact Sticky Header */}
+      <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-[#464555] bg-[#1B1B24] px-4 py-3">
+        <div className="flex items-center gap-2">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#4F46E5] text-white">
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="m9 12 2 2 4-4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <span className="text-[16px] font-semibold tracking-tight text-[#E4E1EE]">
             QuickTerms
-          </h1>
-          <p className="text-[11px] text-slate-500">
-            Pre-Audit Readiness Helper
-          </p>
+          </span>
         </div>
 
         <button
           type="button"
           onClick={handleScanPage}
           disabled={isLoading}
-          className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#4F46E5] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#4D44E3] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isLoading ? 'Scanning...' : 'Scan this page'}
+          <svg
+            className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 12 18.5 5.5" strokeLinecap="round" />
+          </svg>
+          <span>{isLoading ? 'Scanning...' : 'Scan this page'}</span>
         </button>
       </header>
 
-      {/* Tabs */}
-      <nav className="flex border-b border-slate-200 bg-white px-4">
-        <button
-          type="button"
-          onClick={() => setActiveTab('results')}
-          className={`border-b-2 px-3 py-2 text-xs font-semibold transition ${
-            activeTab === 'results'
-              ? 'border-indigo-600 text-indigo-600'
-              : 'border-transparent text-slate-500 hover:text-slate-700'
-          }`}
+      {/* Main Popup Body */}
+      <main className="flex max-h-[500px] flex-col gap-3 overflow-y-auto px-4 py-3">
+        {/* 2. Segmented Tab Bar */}
+        <div
+          role="tablist"
+          aria-label="Scanner mode"
+          className="grid grid-cols-2 gap-1 rounded-lg border border-[#464555] bg-[#0E0D16] p-1"
         >
-          Results ({scanResult?.findings.length ?? 0})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('paste')}
-          className={`border-b-2 px-3 py-2 text-xs font-semibold transition ${
-            activeTab === 'paste'
-              ? 'border-indigo-600 text-indigo-600'
-              : 'border-transparent text-slate-500 hover:text-slate-700'
-          }`}
-        >
-          Paste Terms text
-        </button>
-      </nav>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'results'}
+            onClick={() => setActiveTab('results')}
+            className={`cursor-pointer rounded-md px-3 py-1.5 text-center text-[12px] font-medium transition-colors ${
+              activeTab === 'results'
+                ? 'bg-[#2A2933] text-[#E4E1EE] shadow-xs'
+                : 'text-[#C7C4D8] hover:text-[#E4E1EE]'
+            }`}
+          >
+            Results ({scanResult?.findings.length ?? 0})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'paste'}
+            onClick={() => setActiveTab('paste')}
+            className={`cursor-pointer rounded-md px-3 py-1.5 text-center text-[12px] font-medium transition-colors ${
+              activeTab === 'paste'
+                ? 'bg-[#2A2933] text-[#E4E1EE] shadow-xs'
+                : 'text-[#C7C4D8] hover:text-[#E4E1EE]'
+            }`}
+          >
+            Paste Terms
+          </button>
+        </div>
 
-      {/* Main Content */}
-      <main className="max-h-[460px] space-y-3 overflow-y-auto p-4">
         {errorMessage && (
-          <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+          <div className="rounded-lg border border-[#FFB4AB] bg-[#93000A] px-3 py-2 text-[12px] text-[#FFDAD6]">
             {errorMessage}
           </div>
         )}
 
         {isLoading && (
-          <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-center text-xs font-medium text-indigo-700">
+          <div className="rounded-xl border border-[#4F46E5] bg-[#1F1F28] p-3 text-center text-[12px] font-medium text-[#C3C0FF]">
             Scanning live page DOM and checking same-origin policy links...
           </div>
         )}
@@ -238,33 +276,64 @@ function App() {
         {activeTab === 'results' ? (
           scanResult ? (
             <>
-              {/* Active Tab Metadata & Copy Button */}
-              <div className="rounded-xl border border-indigo-100 bg-indigo-50/70 p-3">
-                <div className="flex items-start justify-between gap-2">
+              {/* 3. Active Page Bar */}
+              <section
+                aria-label="Active page"
+                className="flex flex-col gap-2 rounded-lg border border-[#464555] bg-[#1B1B24] px-3 py-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold text-indigo-950">
-                      {scanResult.pageTitle}
-                    </p>
-                    <p className="truncate text-[11px] text-indigo-700">
+                    <div className="flex items-center gap-1.5">
+                      <svg
+                        className="h-3.5 w-3.5 shrink-0 text-[#918FA1]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+                      </svg>
+                      <p className="truncate text-[14px] font-semibold text-[#E4E1EE]">
+                        {scanResult.pageTitle}
+                      </p>
+                    </div>
+                    <p className="truncate font-mono text-[11px] text-[#C7C4D8]">
                       {scanResult.url}
                     </p>
                   </div>
+
                   <button
                     type="button"
                     onClick={handleCopyReport}
-                    className="shrink-0 rounded-md border border-indigo-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-indigo-700 transition hover:bg-indigo-100"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-[#464555] bg-[#1F1F28] px-2.5 py-1.5 text-[12px] font-medium text-[#E4E1EE] transition-colors hover:bg-[#2A2933]"
                   >
-                    {copyStatus === 'copied' ? 'Copied!' : 'Copy full report'}
+                    <svg
+                      className="h-3.5 w-3.5 text-[#C7C4D8]"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span>
+                      {copyStatus === 'copied' ? 'Copied' : 'Copy report'}
+                    </span>
                   </button>
                 </div>
 
                 {scanResult.policyNotice && (
-                  <p className="mt-2 text-[11px] leading-snug text-indigo-900">
+                  <p className="border-t border-[#464555]/60 pt-1.5 text-[11px] leading-snug text-[#C3C0FF]">
                     {scanResult.policyNotice}
                   </p>
                 )}
-              </div>
+              </section>
 
+              {/* 4. Readiness Score Hero Card */}
               <ScoreRing
                 score={scanResult.score}
                 summary={scanResult.summary}
@@ -272,60 +341,70 @@ function App() {
                 manualChecksCount={scanResult.manualChecksCount}
               />
 
+              {/* 5. Finding Cards */}
               {scanResult.findings.length === 0 ? (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center text-xs text-emerald-800">
+                <div className="rounded-xl border border-[#059669] bg-[#1B1B24] p-4 text-center text-[12px] text-[#A7F3D0]">
                   No pre-ticked dark patterns or risky policy clauses detected.
                 </div>
               ) : (
-                <div className="space-y-2.5">
+                <section aria-label="Findings" className="flex flex-col gap-3">
                   {scanResult.findings.map((finding) => (
                     <FindingCard key={finding.id} finding={finding} />
                   ))}
-                </div>
+                </section>
               )}
             </>
           ) : (
-            <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
-              <p className="text-xs font-semibold text-slate-800">
+            <div className="rounded-xl border border-[#464555] bg-[#1B1B24] p-6 text-center">
+              <p className="text-[14px] font-semibold text-[#E4E1EE]">
                 No scan yet
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                Click <strong>Scan this page</strong> on any website, or switch
-                to <strong>Paste Terms text</strong> to check a policy directly.
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#C7C4D8]">
+                Click <strong className="text-[#E4E1EE]">Scan this page</strong>{' '}
+                on any website, or switch to{' '}
+                <strong className="text-[#E4E1EE]">Paste Terms</strong> to
+                check a policy directly.
               </p>
             </div>
           )
         ) : (
-          <section className="space-y-2.5 rounded-xl border border-slate-200 bg-white p-3.5">
-            <label
-              htmlFor="terms-input"
-              className="block text-xs font-semibold text-slate-800"
-            >
-              Paste Terms of Service, Refund, or Privacy Policy
-            </label>
+          <section className="flex flex-col gap-3 rounded-xl border border-[#464555] bg-[#1B1B24] p-4 shadow-sm">
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="terms-input"
+                className="text-[14px] font-semibold text-[#E4E1EE]"
+              >
+                Paste Terms or Checkout Copy
+              </label>
+              <p className="text-[12px] text-[#C7C4D8]">
+                Run a pre-audit check on draft terms, subscription disclosures,
+                or modal copy.
+              </p>
+            </div>
             <textarea
               id="terms-input"
-              rows={7}
+              rows={6}
               value={pastedTerms}
               onChange={(e) => setPastedTerms(e.target.value)}
-              placeholder="Paste Terms & Conditions, auto-renewal clauses, or privacy policy text here..."
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none"
+              placeholder="Paste Terms of Service or checkout consent text here..."
+              className="w-full rounded-lg border border-[#464555] bg-[#0E0D16] p-3 text-[13px] text-[#E4E1EE] placeholder:text-[#918FA1] focus:border-[#C3C0FF] focus:outline-none"
             />
             <button
               type="button"
               onClick={handleMergePastedTerms}
-              className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#4F46E5] px-3 py-2 text-[12px] font-medium text-white transition-colors hover:bg-[#4D44E3]"
             >
-              Analyze &amp; Merge with Current Results
+              <span>Analyze &amp; Merge with Results</span>
             </button>
           </section>
         )}
       </main>
 
-      {/* Footer Disclaimer */}
-      <footer className="border-t border-slate-200 bg-white px-4 py-2.5 text-center text-[10px] text-slate-500">
-        Pre-audit readiness helper. Not legal advice or an official
-        certification.
+      {/* 6. Subtle Footer Disclaimer */}
+      <footer className="border-t border-[#464555] bg-[#1B1B24] px-4 py-2 text-center">
+        <p className="text-[11px] text-[#918FA1]">
+          Pre-audit readiness helper. Not legal advice.
+        </p>
       </footer>
     </div>
   );
