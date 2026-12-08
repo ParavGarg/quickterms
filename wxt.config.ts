@@ -11,4 +11,4 @@ export default defineConfig({
     description: 'Pre-audit readiness helper for Terms of Service and dark patterns.',
     permissions: ['activeTab', 'storage'],
   },
-});+
+});
