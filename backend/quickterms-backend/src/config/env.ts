@@ -6,14 +6,16 @@ const EnvSchema = z.object({
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
     .default("info"),
-  GEMINI_API_KEY: z.string().trim().optional()
+  GROQ_API_KEY: z.string().trim().optional(),
+  GROQ_MODEL: z.string().trim().default("openai/gpt-oss-120b")
 });
 
 export type AppEnv = Readonly<{
   nodeEnv: "development" | "test" | "production";
   port: number;
   logLevel: "fatal" | "error" | "warn" | "info" | "debug" | "trace" | "silent";
-  geminiApiKey: string | undefined;
+  groqApiKey: string | undefined;
+  groqModel: string;
 }>;
 
 export function loadEnv(rawEnv: Record<string, string | undefined> = process.env): AppEnv {
@@ -21,9 +23,13 @@ export function loadEnv(rawEnv: Record<string, string | undefined> = process.env
     NODE_ENV: rawEnv.NODE_ENV,
     PORT: rawEnv.PORT,
     LOG_LEVEL: rawEnv.LOG_LEVEL,
-    GEMINI_API_KEY:
-      rawEnv.GEMINI_API_KEY && rawEnv.GEMINI_API_KEY.trim().length > 0
-        ? rawEnv.GEMINI_API_KEY
+    GROQ_API_KEY:
+      rawEnv.GROQ_API_KEY && rawEnv.GROQ_API_KEY.trim().length > 0
+        ? rawEnv.GROQ_API_KEY
+        : undefined,
+    GROQ_MODEL:
+      rawEnv.GROQ_MODEL && rawEnv.GROQ_MODEL.trim().length > 0
+        ? rawEnv.GROQ_MODEL
         : undefined
   });
 
@@ -38,6 +44,7 @@ export function loadEnv(rawEnv: Record<string, string | undefined> = process.env
     nodeEnv: parsed.data.NODE_ENV,
     port: parsed.data.PORT,
     logLevel: parsed.data.LOG_LEVEL,
-    geminiApiKey: parsed.data.GEMINI_API_KEY
+    groqApiKey: parsed.data.GROQ_API_KEY,
+    groqModel: parsed.data.GROQ_MODEL
   };
 }

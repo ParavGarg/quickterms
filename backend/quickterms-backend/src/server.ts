@@ -12,7 +12,8 @@ function startServer(): void {
       {
         port: env.port,
         nodeEnv: env.nodeEnv,
-        hasGeminiKey: Boolean(env.geminiApiKey)
+        hasGroqKey: Boolean(env.groqApiKey),
+        groqModel: env.groqModel
       },
       "QuickTerms backend listening (pre-audit readiness helper only; not legal advice)"
     );
