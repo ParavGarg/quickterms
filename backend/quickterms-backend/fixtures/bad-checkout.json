@@ -1,0 +1,98 @@
+{
+  "pageUrl": "https://shopfast.example.in/checkout",
+  "pageTitle": "Express Checkout - ShopFast",
+  "scannedAt": "2026-12-08T15:30:00Z",
+  "pageType": "checkout",
+  "signals": {
+    "checkboxes": [
+      {
+        "id": "cb-addon-insurance",
+        "label": "Add Rs. 199 Gadget Protection Plan",
+        "checked": true,
+        "required": false,
+        "nearText": "Pre-selected for your convenience"
+      },
+      {
+        "id": "cb-marketing-whatsapp",
+        "label": "Send me partner offers on WhatsApp & SMS",
+        "checked": true,
+        "required": false,
+        "nearText": "I agree to Terms & Privacy Policy"
+      }
+    ],
+    "radios": [],
+    "buttons": [
+      {
+        "id": "btn-accept-all",
+        "text": "Accept All & Continue",
+        "role": "accept",
+        "fontSizePx": 18,
+        "bgColor": "#16a34a",
+        "textColor": "#ffffff",
+        "widthPx": 260,
+        "heightPx": 48,
+        "isVisible": true
+      },
+      {
+        "id": "btn-reject",
+        "text": "No thanks, I prefer paying full price",
+        "role": "reject",
+        "fontSizePx": 10,
+        "bgColor": "#f3f4f6",
+        "textColor": "#9ca3af",
+        "widthPx": 110,
+        "heightPx": 22,
+        "isVisible": true
+      }
+    ],
+    "bannerTexts": [
+      {
+        "text": "HURRY! Only 1 item left — 47 people viewing right now! Offer expires in 01:59!",
+        "kind": "urgency"
+      }
+    ],
+    "priceLabels": [
+      {
+        "text": "Rs. 999 (MRP Rs. 1,299) - 80% OFF!",
+        "currentPrice": 999,
+        "strikethroughPrice": 1299,
+        "claimedDiscountPercent": 80
+      }
+    ],
+    "disclosures": {
+      "hasEntityName": false,
+      "hasGrievanceOfficer": false,
+      "hasImportCountryInfo": false,
+      "hasSponsoredLabelWhereSponsored": false,
+      "hasComplianceCertificateVisible": null
+    },
+    "formFields": [
+      {
+        "name": "email",
+        "type": "email",
+        "label": "Email Address",
+        "required": true
+      },
+      {
+        "name": "phone",
+        "type": "tel",
+        "label": "Phone Number",
+        "required": true
+      }
+    ],
+    "scriptsVisible": [
+      {
+        "host": "connect.facebook.net",
+        "category": "ads"
+      },
+      {
+        "host": "www.google-analytics.com",
+        "category": "analytics"
+      }
+    ]
+  },
+  "options": {
+    "language": "en",
+    "useLLM": false
+  }
+}

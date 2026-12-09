@@ -1,0 +1,91 @@
+{
+  "pageUrl": "https://faircart.example.in/checkout",
+  "pageTitle": "Checkout - FairCart India Pvt. Ltd.",
+  "scannedAt": "2026-12-08T15:35:00Z",
+  "pageType": "checkout",
+  "signals": {
+    "checkboxes": [
+      {
+        "id": "cb-newsletter",
+        "label": "Send me occasional email updates (optional)",
+        "checked": false,
+        "required": false,
+        "nearText": "You can withdraw consent anytime in Account Settings."
+      }
+    ],
+    "radios": [
+      {
+        "id": "pay-upi",
+        "label": "UPI",
+        "checked": false,
+        "required": true,
+        "nearText": "Choose a payment method"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "btn-accept",
+        "text": "Accept Optional Cookies",
+        "role": "accept",
+        "fontSizePx": 15,
+        "bgColor": "#1d4ed8",
+        "textColor": "#ffffff",
+        "widthPx": 200,
+        "heightPx": 44,
+        "isVisible": true
+      },
+      {
+        "id": "btn-reject",
+        "text": "Reject Optional Cookies",
+        "role": "reject",
+        "fontSizePx": 15,
+        "bgColor": "#1d4ed8",
+        "textColor": "#ffffff",
+        "widthPx": 200,
+        "heightPx": 44,
+        "isVisible": true
+      }
+    ],
+    "bannerTexts": [
+      {
+        "text": "We use strictly necessary cookies for checkout. Optional analytics cookies are off unless you accept.",
+        "kind": "cookie"
+      }
+    ],
+    "priceLabels": [
+      {
+        "text": "Rs. 800 (MRP Rs. 1,000) - 20% OFF",
+        "currentPrice": 800,
+        "strikethroughPrice": 1000,
+        "claimedDiscountPercent": 20
+      }
+    ],
+    "disclosures": {
+      "hasEntityName": true,
+      "hasGrievanceOfficer": true,
+      "hasImportCountryInfo": true,
+      "hasSponsoredLabelWhereSponsored": true,
+      "hasComplianceCertificateVisible": null
+    },
+    "formFields": [
+      {
+        "name": "fullName",
+        "type": "text",
+        "label": "Full Name",
+        "required": true
+      },
+      {
+        "name": "shippingAddress",
+        "type": "text",
+        "label": "Shipping Address",
+        "required": true
+      }
+    ],
+    "scriptsVisible": []
+  },
+  "policyText": "FairCart India Pvt. Ltd. collects your name, shipping address, and contact details solely to fulfill your order. Optional marketing emails require separate opt-in and can be withdrawn anytime. Grievance Officer: Asha Rao, grievance@faircart.example.in, response within 48 hours.",
+  "options": {
+    "language": "en",
+    "useLLM": false
+  }
+}

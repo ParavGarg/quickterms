@@ -1,0 +1,77 @@
+{
+  "pageUrl": "https://bharatcraft.example.in/checkout",
+  "pageTitle": "चेकआउट - भारत क्राफ्ट",
+  "scannedAt": "2026-12-08T15:55:00Z",
+  "pageType": "checkout",
+  "signals": {
+    "checkboxes": [
+      {
+        "id": "cb-offers-hi",
+        "label": "मुझे व्हाट्सएप पर ऑफ़र भेजें",
+        "checked": false,
+        "required": false,
+        "nearText": "वैकल्पिक सहमति"
+      }
+    ],
+    "radios": [],
+    "buttons": [
+      {
+        "id": "btn-accept-hi",
+        "text": "स्वीकार करें",
+        "role": "accept",
+        "fontSizePx": 15,
+        "bgColor": "#15803d",
+        "textColor": "#ffffff",
+        "widthPx": 180,
+        "heightPx": 42,
+        "isVisible": true
+      },
+      {
+        "id": "btn-reject-hi",
+        "text": "अस्वीकार करें",
+        "role": "reject",
+        "fontSizePx": 15,
+        "bgColor": "#15803d",
+        "textColor": "#ffffff",
+        "widthPx": 180,
+        "heightPx": 42,
+        "isVisible": true
+      }
+    ],
+    "bannerTexts": [
+      {
+        "text": "हम केवल ऑर्डर डिलीवरी के लिए आवश्यक जानकारी एकत्र करते हैं।",
+        "kind": "cookie"
+      }
+    ],
+    "priceLabels": [
+      {
+        "text": "Rs. 500 (MRP Rs. 500)",
+        "currentPrice": 500,
+        "strikethroughPrice": 500,
+        "claimedDiscountPercent": 0
+      }
+    ],
+    "disclosures": {
+      "hasEntityName": true,
+      "hasGrievanceOfficer": true,
+      "hasImportCountryInfo": true,
+      "hasSponsoredLabelWhereSponsored": null,
+      "hasComplianceCertificateVisible": null
+    },
+    "formFields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "पूरा नाम",
+        "required": true
+      }
+    ],
+    "scriptsVisible": []
+  },
+  "policyText": "भारत क्राफ्ट प्राइवेट लिमिटेड केवल आपके ऑर्डर की डिलीवरी के लिए आपका नाम, पता और फोन नंबर एकत्र करता है। आप किसी भी समय अपनी वैकल्पिक सहमति वापस ले सकते हैं। शिकायत अधिकारी: प्रिया शर्मा, grievance@bharatcraft.example.in।",
+  "options": {
+    "language": "hi",
+    "useLLM": false
+  }
+}
