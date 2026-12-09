@@ -1,0 +1,21 @@
+{
+  "pageUrl": "https://studentstore.example.in/",
+  "scannedAt": "2026-12-08T15:40:00Z",
+  "pageType": "other",
+  "signals": {
+    "checkboxes": [],
+    "radios": [],
+    "buttons": [],
+    "bannerTexts": [],
+    "priceLabels": [],
+    "disclosures": {
+      "hasEntityName": false,
+      "hasGrievanceOfficer": false,
+      "hasImportCountryInfo": false,
+      "hasSponsoredLabelWhereSponsored": null,
+      "hasComplianceCertificateVisible": null
+    },
+    "formFields": [],
+    "scriptsVisible": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "pageUrl": "https://honestbooks.example.in/product/dsa-handbook",
+  "pageTitle": "DSA Handbook - HonestBooks",
+  "scannedAt": "2026-12-08T15:45:00Z",
+  "pageType": "product",
+  "signals": {
+    "checkboxes": [
+      {
+        "id": "cb-essential-delivery",
+        "label": "I confirm my pincode is serviceable for courier delivery",
+        "checked": false,
+        "required": true,
+        "nearText": "Required only to verify delivery availability."
+      }
+    ],
+    "radios": [
+      {
+        "id": "ship-standard",
+        "label": "Standard Free Delivery (3-5 days)",
+        "checked": true,
+        "required": true,
+        "nearText": "Default free option; paid express is optional."
+      },
+      {
+        "id": "ship-express",
+        "label": "Express Delivery (+Rs. 99)",
+        "checked": false,
+        "required": false,
+        "nearText": "Optional faster courier"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "btn-buy",
+        "text": "Add to Cart",
+        "role": "other",
+        "fontSizePx": 16,
+        "bgColor": "#0f766e",
+        "textColor": "#ffffff",
+        "widthPx": 180,
+        "heightPx": 44,
+        "isVisible": true
+      }
+    ],
+    "bannerTexts": [
+      {
+        "text": "Festival sale ends Sunday at 11:59 PM IST.",
+        "kind": "promo"
+      }
+    ],
+    "priceLabels": [
+      {
+        "text": "Rs. 450 (MRP Rs. 600) - 25% OFF",
+        "currentPrice": 450,
+        "strikethroughPrice": 600,
+        "claimedDiscountPercent": 25
+      }
+    ],
+    "disclosures": {
+      "hasEntityName": true,
+      "hasGrievanceOfficer": true,
+      "hasImportCountryInfo": true,
+      "hasSponsoredLabelWhereSponsored": null,
+      "hasComplianceCertificateVisible": null
+    },
+    "formFields": [
+      {
+        "name": "pincode",
+        "type": "text",
+        "label": "Delivery Pincode",
+        "required": true
+      }
+    ],
+    "scriptsVisible": []
+  },
+  "policyText": "HonestBooks LLP uses your pincode only to check delivery speed. We do not run third-party ad trackers. Grievance Officer: Rohan Mehta, support@honestbooks.example.in.",
+  "options": {
+    "language": "en",
+    "useLLM": false
+  }
+}

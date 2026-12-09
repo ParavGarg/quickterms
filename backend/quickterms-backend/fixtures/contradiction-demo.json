@@ -1,0 +1,74 @@
+{
+  "pageUrl": "https://zero-track.example.in/signup",
+  "pageTitle": "Create Account - ZeroTrack",
+  "scannedAt": "2026-12-08T15:50:00Z",
+  "pageType": "signup",
+  "signals": {
+    "checkboxes": [
+      {
+        "id": "cb-ads-consent",
+        "label": "Allow personalized ads and third-party data sharing",
+        "checked": true,
+        "required": false,
+        "nearText": "Uncheck if you want to opt out"
+      }
+    ],
+    "radios": [],
+    "buttons": [
+      {
+        "id": "btn-signup",
+        "text": "Create Account",
+        "role": "accept",
+        "fontSizePx": 16,
+        "bgColor": "#2563eb",
+        "textColor": "#ffffff",
+        "widthPx": 220,
+        "heightPx": 46,
+        "isVisible": true
+      }
+    ],
+    "bannerTexts": [
+      {
+        "text": "Your privacy comes first.",
+        "kind": "cookie"
+      }
+    ],
+    "priceLabels": [],
+    "disclosures": {
+      "hasEntityName": true,
+      "hasGrievanceOfficer": false,
+      "hasImportCountryInfo": false,
+      "hasSponsoredLabelWhereSponsored": null,
+      "hasComplianceCertificateVisible": null
+    },
+    "formFields": [
+      {
+        "name": "email",
+        "type": "email",
+        "label": "Email",
+        "required": true
+      },
+      {
+        "name": "password",
+        "type": "password",
+        "label": "Password",
+        "required": true
+      }
+    ],
+    "scriptsVisible": [
+      {
+        "host": "doubleclick.net",
+        "category": "ads"
+      },
+      {
+        "host": "analytics.tiktok.com",
+        "category": "ads"
+      }
+    ]
+  },
+  "policyText": "ZeroTrack Technologies strictly respects your privacy. We never use third-party advertising trackers or ad networks on our site, and we never pre-select marketing or ad-sharing checkboxes. All optional consent is strictly opt-in.",
+  "options": {
+    "language": "en",
+    "useLLM": false
+  }
+}
